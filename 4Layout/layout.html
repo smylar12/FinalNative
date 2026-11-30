@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore the native plant garden site map, garden layout, and plant key." />
+    <link rel="stylesheet" href="layout.css" />
+    <title>Native Plant Garden Layout</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="navbar">
+        <!-- <img src = "image file ( logo)" -->
+        <nav>
+          <ul>
+            <li><a href="../index.html"> Home</a></li>
+            <li><a href="../2About/about.html">About</a></li>
+            <li><a href="../3Meet the Plants/meetThePlants.html"> Meet the plants</a></li>
+            <li><a href="../4Layout/layout.html" aria-current="page"> Layout of Garden</a></li>
+            <li><a href="../5getInvolved/getInvolved.html"> Get involved</a></li>
+          </ul>
+        </nav>
+      </div>
+      <header class="page-hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">A GARDEN TAKES SHAPE</p>
+          <h1>The <span>layout</span></h1>
+          <p class="hero-description">Explore the garden site, planting layout, and plant key.</p>
+        </div>
+        <div class="hero-flower" aria-hidden="true">✿</div>
+      </header>
+      <section class="layout-gallery" aria-label="Garden maps and planting plans">
+        <article class="layout-card">
+          <div class="layout-card-heading">
+            <p class="section-eyebrow">01 · THE SITE</p>
+            <h2>Garden site map</h2>
+            <p>A view of the garden's location within the preserve.</p>
+          </div>
+          <img src="Google Maps.png" alt="Google Maps image of the garden location." class="map-image" />
+        </article>
+        <article class="layout-card">
+          <div class="layout-card-heading">
+            <p class="section-eyebrow">02 · THE PLAN</p>
+            <h2>Garden layout</h2>
+            <p>The garden blueprint, created by Girl Scout Ambassador Surabhi Mylar.</p>
+          </div>
+          <img src="Layout.png" alt="The blueprint for the garden made by Girl Scout Ambassador, Surabhi Mylar." class="layout-image" />
+        </article>
+        <article class="layout-card">
+          <div class="layout-card-heading">
+            <p class="section-eyebrow">03 · THE PLANTS</p>
+            <h2>Plant key</h2>
+            <p>Use the key to identify the native plants marked in the garden plan.</p>
+          </div>
+          <img src="Plant Key.png" alt="A key to the plants in the garden" class="plant-key-image" />
+        </article>
+      </section>
+      <div class="footer l-box">
+        <p>Project led by Girl Scout Ambassador, Surabhi Mylar, Troop 2948</p>
+      </div>
+    </div>
+
+    <div id="lightbox" class="lightbox-overlay" aria-hidden="true">
+      <button class="lightbox-close" aria-label="Close lightbox">×</button>
+      <img src="" alt="Enlarged layout image" id="lightbox-image" />
+    </div>
+
+    <script>
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const closeBtn = document.querySelector('.lightbox-close');
+      const layoutImages = document.querySelectorAll('.map-image, .layout-image, .plant-key-image');
+
+      layoutImages.forEach((img) => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => {
+          lightboxImage.src = img.src;
+          lightboxImage.alt = img.alt;
+          lightbox.classList.add('active');
+          lightbox.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && lightbox.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
+    </script>
+  </body>
+</html>
